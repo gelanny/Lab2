@@ -37,8 +37,10 @@ public class TaskController {
 
     /** Возвращает все задачи или фильтрует их по текстовому параметру priority. */
     @GetMapping
-    System.out.println("DEBUG_DEFECT");
+
+ @GetMapping
     public List<Task> findAll(@RequestParam(required = false) String priority) {
+        System.out.println("DEBUG_DEFECT");
         TaskPriority parsedPriority = priorityParser.parse(priority);
         return parsedPriority == null
                 ? taskService.findAll()
